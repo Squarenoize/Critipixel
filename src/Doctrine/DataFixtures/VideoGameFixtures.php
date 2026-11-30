@@ -42,24 +42,17 @@ final class VideoGameFixtures extends Fixture implements DependentFixtureInterfa
 
         // Ajouter des tags aux vidéos
         foreach ($videoGames as $index => $videoGame) {
-            // Assure des tags prédictibles pour les premiers jeux vidéo (pour les tests)
-            if (0 === $index) {
-                // Le premier jeu a le tag "Action"
-                $videoGame->getTags()->add($tags[0]);
-            } elseif (1 === $index) {
-                // Le deuxième jeu a les tags "Action" et "Sport"
-                $videoGame->getTags()->add($tags[0]);
-                $videoGame->getTags()->add($tags[1]);
-            } elseif (2 === $index) {
-                // Le troisième jeu a le tag "Sport"
-                $videoGame->getTags()->add($tags[1]);
+            // Assure des tags prédictibles pour les premiers jeux vidéo (pour les tests) 
+            if (0 === $index || 1 === $index || 2 === $index) {
+                // Les 3 premiers jeux ont le tag "TestFilteringTagOn3Games"
+                $videoGame->getTags()->add($tags[11]);
             } else {
-                // Pour les autres jeux, utilisez le random comme avant
+                // Pour les autres jeux, utilisez le random comme avant sans inclure les tags index 10 et 11
                 $numberOfTags = rand(1, 2);
 
                 $tagIndices = array_rand(
-                    $tags,
-                    min($numberOfTags, count($tags))
+                    array_slice($tags, 0, 10),
+                    min($numberOfTags, count($tags) - 2)
                 );
 
                 // S'assure que $tagIndices est toujours un tableau

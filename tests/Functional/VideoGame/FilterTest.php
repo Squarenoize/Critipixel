@@ -67,4 +67,36 @@ final class FilterTest extends FunctionalTestCase
             self::assertResponseIsSuccessful();
         }
     }
+
+    public function testShouldFilterVideoGamesByTagWithNoGames(): void
+    {
+        $this->get('/');
+        self::assertResponseIsSuccessful();
+
+        $crawler = $this->client->getCrawler();
+        $tagCheckboxes = $crawler->filter('input[name="filter[tags][]"]');
+        self::assertGreaterThan(10, $tagCheckboxes->count());
+
+        $noGamesTagId = $tagCheckboxes->eq(10)->attr('value');
+        $this->get('/', ['filter' => ['tags' => [$noGamesTagId]]]);
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorCount(0, 'article.game-card');
+    }
+
+    public function testShouldFilterVideoGamesByTagOn3Games(): void
+    {
+        $this->get('/');
+        self::assertResponseIsSuccessful();
+
+        $crawler = $this->client->getCrawler();
+        $tagCheckboxes = $crawler->filter('input[name="filter[tags][]"]');
+        self::assertGreaterThan(11, $tagCheckboxes->count());
+
+        $tagOn3GamesId = $tagCheckboxes->eq(11)->attr('value');
+        $this->get('/', ['filter' => ['tags' => [$tagOn3GamesId]]]);
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorCount(3, 'article.game-card');
+    }
 }

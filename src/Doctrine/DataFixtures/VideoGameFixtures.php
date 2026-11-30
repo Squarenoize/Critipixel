@@ -42,7 +42,7 @@ final class VideoGameFixtures extends Fixture implements DependentFixtureInterfa
 
         // Ajouter des tags aux vidéos
         foreach ($videoGames as $index => $videoGame) {
-            // Assure des tags prédictibles pour les premiers jeux vidéo (pour les tests) 
+            // Assure des tags prédictibles pour les premiers jeux vidéo (pour les tests)
             if (0 === $index || 1 === $index || 2 === $index) {
                 // Les 3 premiers jeux ont le tag "TestFilteringTagOn3Games"
                 $videoGame->getTags()->add($tags[11]);

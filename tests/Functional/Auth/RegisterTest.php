@@ -42,6 +42,7 @@ final class RegisterTest extends FunctionalTestCase
         $this->client->submitForm('S\'inscrire', $formData);
 
         self::assertResponseIsUnprocessable();
+        self::assertSelectorExists('.invalid-feedback');
     }
 
     /**
